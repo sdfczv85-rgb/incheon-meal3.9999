@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>인천식사 V3 | 학교생활 통합 알리미</title>
+<style>
+:root{--green:#10b981;--green2:#059669;--ink:#172033;--muted:#718096;--line:#e7edf3;--bg:#f3f8f7;--blue:#4f46e5;--card:#fff;--shadow:0 12px 36px rgba(26,54,93,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Malgun Gothic',sans-serif;background:linear-gradient(135deg,#e9f8f2,#eef4ff);color:var(--ink);min-height:100vh;padding:22px}
+button,input,select,textarea{font:inherit}button{border:0;cursor:pointer;border-radius:12px;padding:11px 14px;font-weight:700;transition:.18s}button:hover{filter:brightness(.96);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.hidden{display:none!important}.shell{max-width:1120px;margin:auto}.login-card{max-width:430px;margin:4vh auto;background:white;padding:30px;border-radius:26px;box-shadow:var(--shadow);text-align:center}.logo{font-size:44px}.login-card h1{font-size:25px;margin:8px 0}.sub{color:var(--muted);font-size:13px;margin-bottom:20px}
+.field{width:100%;border:1px solid #dbe4eb;border-radius:12px;padding:12px;margin:0 0 10px;background:#fff;outline:none}.field:focus{border-color:var(--green);box-shadow:0 0 0 3px #d1fae5}.primary{background:var(--green);color:#fff}.soft{background:#e9fbf3;color:#047857}.google{background:#fff;border:1px solid var(--line);width:100%;margin-top:8px}.wide{width:100%}.msg{min-height:20px;color:#dc2626;font-size:13px;margin-top:12px;white-space:pre-wrap}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:4px 0 18px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:48px;height:48px;border-radius:16px;background:#d1fae5;display:grid;place-items:center;font-size:26px}.brand h1{font-size:22px;margin:0}.brand small{color:var(--muted)}.user-pill{background:#fff;padding:10px 14px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:#475569;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:5px 1px 13px}.nav button{white-space:nowrap;background:#fff;color:#526174;border:1px solid var(--line);padding:10px 14px}.nav button.active{background:#172f42;color:white;border-color:#172f42}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,.85fr);gap:16px}.panel{background:var(--card);border:1px solid rgba(226,232,240,.8);border-radius:22px;padding:20px;box-shadow:var(--shadow);min-width:0}.panel h2{font-size:18px;margin:0 0 14px}.panel h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1;min-width:0}
+.school-search{display:flex;gap:8px}.school-search input{margin:0;min-width:0}.school-list{border:1px solid var(--line);border-radius:12px;max-height:170px;overflow:auto;margin-top:8px}.school-item{padding:11px 13px;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:13px}.school-item:hover{background:#effcf6}.school-name{font-size:21px;font-weight:800;margin:18px 0 3px}.datebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0}.datebar strong{font-size:14px}.datebar button{background:#eef2ff;color:#4338ca;padding:8px 12px}.meal-box{background:linear-gradient(135deg,#f0fdf4,#f8fafc);border:1px solid #dcfce7;border-radius:17px;padding:18px;min-height:140px;white-space:pre-line;line-height:1.9;font-size:14px}.meal-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{background:#f1f5f9;border-radius:99px;padding:7px 10px;font-size:12px;color:#475569}.side-stack{display:grid;gap:16px}
+.weather-main{display:flex;align-items:center;gap:14px}.weather-icon{font-size:42px}.temp{font-size:34px;font-weight:800}.weather-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}.weather-grid div{background:#f8fafc;border-radius:12px;padding:10px 7px;text-align:center;font-size:12px}.weather-grid b{display:block;font-size:14px;margin-top:4px}
+.tabscreen{display:none}.tabscreen.active{display:block}.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.calendar-head button{background:#eef2ff;color:#4338ca}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal-cell{min-height:76px;border:1px solid var(--line);border-radius:11px;padding:7px 4px;text-align:left;background:#fff;font-size:12px;color:#334155}.cal-cell.dayname{min-height:auto;background:#f8fafc;text-align:center;font-weight:800;border:0}.cal-cell.today{border:2px solid var(--green)}.cal-cell.selected{background:#ecfdf5;border-color:var(--green)}.cal-cell .dot{display:block;color:#059669;font-size:10px;margin-top:5px;overflow:hidden;max-height:28px}
+.comment-form textarea{width:100%;min-height:78px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}.comment{padding:13px 0;border-bottom:1px solid #eef2f6}.comment:last-child{border-bottom:0}.comment-top{display:flex;justify-content:space-between;gap:8px;font-size:12px}.comment-text{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}.tiny{font-size:11px;color:var(--muted)}.like-btn{background:#f1f5f9;padding:6px 9px;font-size:12px}.danger-text{color:#dc2626;background:#fff1f2;padding:6px 9px;font-size:11px}
+.timetable{width:100%;border-collapse:collapse;font-size:13px}.timetable th,.timetable td{border:1px solid var(--line);padding:7px 5px;text-align:center}.timetable th{background:#f8fafc}.timetable input{width:100%;border:0;text-align:center;padding:8px 2px;outline:none;min-width:45px}.timetable input:focus{background:#ecfdf5}.day-select{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.day-select button{background:#f1f5f9;color:#475569;padding:8px 12px}.day-select button.active{background:#172f42;color:#fff}.notice-item{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.notice-item:last-child{border:0}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.footer{text-align:center;color:#94a3b8;font-size:11px;margin:22px 0 8px}.logout{background:#fee2e2;color:#b91c1c;padding:8px 12px;font-size:12px}
+.shop-owned{background:#dcfce7!important;color:#047857!important}
+@media(max-width:760px){body{padding:12px}.layout{grid-template-columns:1fr}header{align-items:flex-start}.brand h1{font-size:18px}.user-pill{max-width:140px}.panel{padding:16px}.cal-cell{min-height:60px;font-size:11px}.cal-cell .dot{font-size:9px}.temp{font-size:30px}}
+.game-panel{background:linear-gradient(145deg,#f8fbff,#eefcf7)}.game-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}.drop-game-wrap{position:relative;width:min(420px,100%);margin:0 auto;background:#dff4ff;border:4px solid #17324d;border-radius:22px;overflow:hidden;box-shadow:inset 0 0 0 2px #9ccfe5}.drop-game-wrap canvas{display:block;width:100%;height:auto;cursor:crosshair;background:linear-gradient(#dff4ff 0%,#f8fdff 72%,#b8e0b3 72%,#9acd8e 100%)}.drop-game-wrap.rainbow-theme canvas{background:linear-gradient(180deg,#ffedd5 0%,#fce7f3 35%,#e0e7ff 72%,#bbf7d0 72%,#86efac 100%)}.game-over{position:absolute;inset:0;background:rgba(16,34,52,.82);color:#fff;display:grid;place-content:center;text-align:center;gap:12px;font-size:24px;z-index:10}.game-over span{font-size:14px}.game-over.hidden{display:none}
+.profile-badge{background:#fef3c7;color:#b45309;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700}
+.admin-badge{background:#ede9fe;color:#5b21b6;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700}
+.master-badge{background:#fee2e2;color:#991b1b;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:16px;z-index:100}
+.modal-card{width:min(440px,100%);background:#fff;border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.level-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.level-controls select{padding:9px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:13px}
+.class-setup-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:12px;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.class-setup-box input,.class-setup-box select{padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:13px}
+.online-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin-top:12px}
+.rank-row{display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #e2e8f0;font-size:13px;align-items:center;gap:8px}
+.rank-row:last-child{border-bottom:0}
+.hunt-arena{background:linear-gradient(180deg,#1e293b,#0f172a);color:#fff;border-radius:18px;padding:18px;margin-top:12px}
+.hp-bar{width:100%;height:14px;background:#334155;border-radius:99px;overflow:hidden;margin:8px 0}
+.hp-fill{height:100%;background:linear-gradient(90deg,#ef4444,#f97316);width:100%;transition:width .2s}
+.disguise-box{margin-top:14px;padding-top:14px;border-top:1px dashed #e2e8f0}
+</style>
+</head>
+<body>
+<div class="shell">
+  <section class="login-card" id="loginScreen">
+    <div class="logo">🍱</div><h1>인천식사 V3</h1><div class="sub">급식부터 시간표, 날씨, 학교생활까지 한곳에서!</div>
+    <form id="loginForm">
+      <input class="field" id="email" type="email" placeholder="이메일 주소" autocomplete="email" required>
+      <input class="field" id="password" type="password" placeholder="비밀번호 (6자 이상)" minlength="6" required>
+      <button class="primary wide" id="loginButton">로그인</button>
+    </form>
+    <button class="soft wide" id="signupButton" style="margin-top:9px">회원가입</button>
+    <button class="soft wide" id="guestButton" style="margin-top:8px">비회원으로 둘러보기</button>
+    <button class="soft wide" id="resetButton" style="margin-top:8px">비밀번호 재설정</button>
+    <button class="google" id="googleButton">🌐 Google 계정으로 로그인</button>
+    <div class="msg" id="loginMessage"></div>
+    <div class="footer">Firebase 로그인 · NEIS 급식 정보<br><span class="tiny">비회원은 학교생활 조회 기능을 사용할 수 있어.</span></div>
+  </section>
+
+  <div class="modal-backdrop hidden" id="onboardingModal">
+    <div class="modal-card">
+      <h2 style="margin:0 0 6px">🎒 1단계: 내 학교 소속 정보 입력</h2>
+      <p class="muted" style="margin:0 0 14px">로그인을 완료했어! 먼저 이름, 소속 학교, 학년, 반, 번호를 입력해 줘.</p>
+      <input class="field" id="obName" placeholder="이름 (예: 민민)" maxlength="20">
+      <input class="field" id="obSchool" placeholder="소속 학교 이름 (예: 인천조동초등학교)" maxlength="40">
+      <div class="row" style="margin-bottom:10px">
+        <select id="obType" style="flex:1;padding:11px;border:1px solid #dbe4eb;border-radius:12px">
+          <option value="초등학교">초등학교</option>
+          <option value="중학교">중학교</option>
+          <option value="고등학교">고등학교</option>
+        </select>
+        <input class="field" id="obGrade" placeholder="학년 (예: 6)" style="width:90px;margin:0">
+        <input class="field" id="obClass" placeholder="반 (예: 1)" style="width:90px;margin:0">
+      </div>
+      <input class="field" id="obNumber" placeholder="번호 (예: 12)" maxlength="5">
+      <button class="primary wide" id="saveOnboardingBtn">저장하고 시작하기</button>
+    </div>
+  </div>
+
+  <main id="appScreen" class="hidden">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">🍱</div>
+        <div><h1>인천식사 V3</h1><small>학교생활 통합 알리미</small></div>
+      </div>
+      <div class="row">
+        <span id="roleBadge" class="admin-badge hidden">🛡️ 관리자</span>
+        <span id="userTitleBadge" class="profile-badge hidden">🐣 귀요미</span>
+        <div class="user-pill" id="userInfo">로그인 중</div>
+        <button class="logout" id="logoutButton">로그아웃</button>
+      </div>
+    </header>
+
+    <nav class="nav" id="nav">
+      <button class="active" data-tab="meal">🍱 급식</button>
+      <button data-tab="calendar">🗓️ 달력</button>
+      <button data-tab="comments">💬 댓글</button>
+      <button data-tab="timetable">📚 시간표</button>
+      <button data-tab="weather">🌤️ 날씨</button>
+      <button data-tab="school">🏫 학교정보</button>
+      <button data-tab="study">📝 공부</button>
+      <button data-tab="game">🍉 과일 합치기</button>
+      <button data-tab="hunt">⚔️ 몬스터 사냥</button>
+      <button data-tab="online">🌐 온라인 배틀</button>
+      <button data-tab="shop">🛍️ 상점</button>
+      <button data-tab="notes">📌 메모</button>
+      <button data-tab="chat">💬 학급 채팅</button>
+      <button data-tab="admin" class="hidden" id="adminNavBtn">🛡️ 관리자</button>
+    </nav>
+
+    <section class="tabscreen active" id="tab-meal">
+      <div class="layout">
+        <div class="panel">
+          <h2>오늘의 급식</h2>
+          <div class="school-search"><input class="field grow" id="schoolInput" placeholder="학교 이름 검색"><button class="primary" id="searchButton">검색</button></div>
+          <div id="schoolList" class="school-list hidden"></div>
+          <div class="school-name" id="schoolTitle">🍱 학교를 선택해 줘!</div>
+          <div class="muted" id="schoolAddress">학교를 검색해서 선택하면 급식을 볼 수 있어.</div>
+          <div class="datebar"><button id="yesterday">◀ 어제</button><strong id="dateDisplay"></strong><button id="tomorrow">내일 ▶</button></div>
+          <div class="meal-box" id="menuDisplay">학교를 검색해 선택해 줘!</div>
+          <div class="meal-meta"><span class="chip" id="calDisplay">🔥 열량: -</span><span class="chip" id="nutriDisplay">🥗 영양: NEIS 정보</span></div>
+          <div class="row between" style="margin-top:15px"><span class="muted">오늘 날짜로 돌아가기</span><button class="soft" id="today">오늘</button></div>
+        </div>
+        <div class="side-stack">
+          <div class="panel"><h2>🌤️ 인천 날씨</h2><div id="weatherMini" class="empty">날씨를 불러오는 중...</div><button class="soft wide" data-goto="weather">자세히 보기</button></div>
+          <div class="panel"><h2>⭐ 급식 한줄평</h2><div class="muted" style="margin-bottom:10px">오늘 급식에 대한 생각을 댓글로 나눠 봐!</div><button class="primary wide" data-goto="comments">댓글 작성하기</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabscreen" id="tab-calendar">
+      <div class="panel">
+        <div class="calendar-head"><button id="prevMonth">◀ 이전</button><h2 id="monthTitle" style="margin:0">달력</h2><button id="nextMonth">다음 ▶</button></div>
+        <div class="calendar" id="calendarGrid"></div>
+        <p class="muted">날짜를 누르면 해당 날짜의 급식 메뉴를 확인할 수 있어.</p>
+        <div id="calendarSelected" class="meal-box">날짜를 선택해 줘.</div>
+      </div>
+    </section>
+
+    <section class="tabscreen" id="tab-comments">
+      <div class="layout">
+        <div class="panel">
+          <h2>💬 급식 댓글 게시판</h2>
+          <div class="muted" id="commentContext">학교와 날짜를 선택해 주세요.</div>
+          <div class="comment-form" style="margin-top:15px">
+            <textarea id="commentInput" maxlength="300" placeholder="급식에 대한 의견을 남겨 봐! (최대 300자)"></textarea>
+            <div class="row between" style="margin-top:8px"><span class="tiny">예의를 지키고 개인정보는 쓰지 말아 줘.</span><button class="primary" id="postComment">댓글 등록</button></div>
+          </div>
+          <div id="commentList" style="margin-top:12px"><div class='empty'>댓글을 불러올게.</div></div>
+        </div>
+        <div class="panel">
+          <h2>📌 게시판 이용 안내</h2>
+          <p class="muted">• 댓글은 선택한 학교와 날짜에 연결돼.</p>
+          <p class="muted">• 본인이 작성한 댓글만 삭제할 수 있어.</p>
+          <p class="muted">• 좋아요는 계정당 한 번만 누를 수 있어.</p>
+          <p class="muted">• 신고된 내용은 관리자와 최고 관리자에게 전달돼.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabscreen" id="tab-timetable">
+      <div class="panel">
+        <div class="row between"><div><h2>📚 나의 시간표</h2><div class="muted">요일별 1~7교시를 입력하고 저장해 봐.</div></div><button class="primary" id="saveTimetable">저장하기</button></div>
+        <div class="panel" style="background:#f0fdf4;margin:14px 0;box-shadow:none">
+          <div class="row between"><h3 style="margin:0">📢 오늘의 시간표</h3><span class="chip" id="todayTimetableLabel">오늘</span></div>
+          <div id="todayTimetableView" class="muted" style="margin-top:10px;line-height:1.9">시간표를 저장하면 오늘 수업을 여기에 알려줄게.</div>
+        </div>
+        <div class="day-select" id="daySelect"></div>
+        <div style="overflow:auto"><table class="timetable"><thead><tr><th style="width:75px">교시</th><th>과목</th><th>교실 / 메모</th></tr></thead><tbody id="timetableBody"></tbody></table></div>
+        <div class="muted" id="timetableStatus" style="margin-top:12px">로그인한 계정에 저장돼.</div>
+      </div>
+    </section>
+
+    <section class="tabscreen" id="tab-weather">
+      <div class="layout">
+        <div class="panel"><h2>🌤️ 인천 날씨</h2><div id="weatherFull" class="empty">날씨 정보를 불러오는 중...</div><button class="primary" id="refreshWeather">새로고침</button></div>
+        <div class="panel"><h2>🌦️ 날씨 안내</h2><p class="muted">인천광역시 중심 좌표를 기준으로 한 예보야.</p><p class="muted">날씨 자료: Open-Meteo</p></div>
+      </div>
+    </section>
+
+    <section class="tabscreen" id="tab-school">
+      <div class="layout">
+        <div class="panel"><h2>🏫 학교 정보</h2><div id="schoolInfoPanel" class="empty">학교를 먼저 검색해서 선택해 줘.</div></div>
+        <div class="panel"><h2>📅 학사 일정</h2><div id="scheduleList" class="empty">학교를 선택하면 NEIS 학사 일정을 불러올게.</div><button class="soft wide" id="loadSchedule">일정 새로고침</button></div>
+      </div>
+    </section>
+
+    <section class="tabscreen" id="tab-study">
+      <div class="layout">
+        <div class="panel">
+          <div class="row between"><div><h2>📝 공부 미션</h2><div class="muted">초1~고3 학년과 난이도를 고르고 중복 없는 문제로 코인을 모아 봐!</div></div><span class="chip">🪙 <b id="studyCoinCount">0</b> 코인</span></div>
+          <div class="level-controls">
+            <select id="studyGradeSelect"></select>
+            <select id="studyTierSelect">
+              <option value="기초">기초 (+4🪙)</option>
+              <option value="실력">실력 (+6🪙)</option>
+              <option value="심화">심화 (+8🪙)</option>
+              <option value="고난">고난 (+10🪙)</option>
+              <option value="경시">경시 (+15🪙)</option>
+            </select>
+            <button class="soft" id="applyStudyLevel">새 문제 출제</button>
+          </div>
+          <div class="meal-box" style="min-height:0;margin:14px 0">
+            <b>🎯 오늘의 공부 미션</b>
+            <p class="muted">하루 한 번 공부 완료 보상을 받을 수 있어!</p>
+            <div class="row between"><span>📖 오늘 공부 20분 완료</span><button class="primary" id="claimStudy">완료 +10🪙</button></div>
+            <div class="tiny" id="studyClaimStatus" style="margin-top:8px"></div>
+          </div>
+          <h3>🧠 맞춤형 두뇌 퀴즈 (<span id="currentStudyTag">초6 · 기초</span>)</h3>
+          <div id="quizQuestion" style="font-size:21px;font-weight:800;margin:12px 0">문제를 준비하는 중...</div>
+          <div class="row"><input class="field grow" id="quizAnswer" type="number" placeholder="정답 입력" style="margin:0"><button class="primary" id="submitQuiz">정답 확인</button></div>
+          <div class="muted" id="quizFeedback" style="margin-top:10px">정답을 맞히면 코인 지급! 하루 최대 5회까지 받을 수 있어.</div>
+          <button class="soft" id="nextQuiz" style="margin-top:12px">다음 문제</button>
+        </div>
+        <div class="panel">
+          <h2>💰 코인 현황</h2>
+          <div class="temp"><span id="studyCoinBig">0</span> 🪙</div>
+          <p class="muted">공부 퀴즈, 과일 합치기, 몬스터 사냥, 온라인 배틀로 코인을 모아 상점에서 아이템을 구매해 봐.</p>
+          <button class="primary wide" data-goto="shop">상점 구경하기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabscreen" id="tab-game">
+      <div class="panel game-panel">
+        <div class="row between"><div><h2>🍉 과일 낙하 합치기</h2><div class="muted">위치를 정하고 클릭하면 과일이 떨어져. 같은 과일이 부딪히면 다음 과일로 합쳐져!</div></div><span class="chip">점수 <b id="fruitScore">0</b></span></div>
+        <div class="game-toolbar"><span class="chip">최고 점수 <b id="fruitBest">0</b></span><span class="chip">다음 과일 <b id="nextFruit">🍒</b></span><button class="primary" id="newFruitGame">새 게임</button></div>
+        <div class="drop-game-wrap" id="fruitGameWrap"><canvas id="fruitCanvas" width="420" height="560"></canvas><div id="fruitGameOver" class="game-over hidden"><b>게임 오버</b><span id="fruitGameOverText"></span><button class="primary" id="restartFruit">다시 시작</button></div></div>
+        <div class="muted" id="fruitMessage" style="text-align:center;min-height:24px;margin-top:10px">캔버스에서 떨어뜨릴 위치를 클릭해 봐!</div>
+      </div>
+    </section>
+
+    <section class="tabscreen" id="tab-hunt">
+      <div class="layout">
+        <div class="panel">
+          <div class="row between"><div><h2>⚔️ 몬스터 사냥</h2><div class="muted">몬스터를 공격해 처치하고 코인을 벌어 봐!</div></div><span class="chip">처치 수: <b id="huntKills">0</b></span></div>
+          <div class="hunt-arena">
+            <div class="row between">
+              <strong id="monsterName" style="font-size:20px">👾 슬라임</strong>
+              <span class="chip" style="background:#334155;color:#fff">보상: <b id="monsterReward">8</b>🪙</span>
+            </div>
+            <div class="hp-bar"><div class="hp-fill" id="monsterHpBar"></div></div>
+            <div class="row between tiny" style="color:#cbd5e1">
+              <span>체력: <b id="monsterHpText">100 / 100</b></span>
+              <span>내 공격력: <b id="playerAtkText">25</b></span>
+            </div>
+            <div style="font-size:54px;text-align:center;margin:18px 0" id="monsterSprite">👾</div>
+            <div class="row">
+              <button class="primary grow" id="attackMonsterBtn">⚔️ 일반 공격</button>
+              <button class="soft grow" id="skillMonsterBtn">🔥 스킬 공격 (2배 피해)</button>
+              <button class="like-btn" id="nextMonsterBtn">다른 몬스터</button>
+            </div>
+            <div id="huntLog" style="margin-top:12px;font-size:13px;color:#fde68a;min-height:20px">몬스터를 공격해 봐!</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>🛡️ 사냥 팁 & 코인</h2>
+          <p class="muted">• 몬스터를 처치할 때마다 코인이 바로 지갑에 쌓여.</p>
+          <p class="muted">• 상점에서 <b>⚔️ 강철 검</b>을 사면 공격력이 올라가!</p>
+          <div class="temp" style="margin-top:10px"><span id="huntCoinView">0</span> 🪙</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabscreen" id="tab-online">
+      <div class="layout">
+        <div class="panel">
+          <div class="row between"><div><h2>🌐 온라인 스피드 배틀</h2><div class="muted">20초 동안 빠르게 문제를 풀고 온라인 랭킹과 코인을 얻어 봐!</div></div><span class="chip">⏱️ <b id="onlineTimer">20</b>초</span></div>
+          <div class="online-box">
+            <div class="row between"><span class="chip">현재 점수: <b id="onlineScore">0</b></span><button class="primary" id="startOnlineGame">온라인 게임 시작</button></div>
+            <div id="onlineQuestion" style="font-size:24px;font-weight:800;margin:16px 0;text-align:center">시작 버튼을 눌러 줘!</div>
+            <div class="row"><input class="field grow" id="onlineAnswer" type="number" placeholder="정답 입력 후 Enter" style="margin:0" disabled><button class="soft" id="submitOnlineAnswer" disabled>제출</button></div>
+            <div class="muted" id="onlineStatus" style="margin-top:10px">게임 종료 시 점수가 온라인 랭킹에 기록되고 코인이 지급돼!</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>🏆 온라인 랭킹 TOP 10</h2>
+          <div id="onlineLeaderboard" class="empty">랭킹을 불러오는 중...</div>
+          <button class="soft wide" id="refreshLeaderboard" style="margin-top:10px">랭킹 새로고침</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabscreen" id="tab-shop">
+      <div class="panel">
+        <div class="row between"><div><h2>🛍️ 코인 상점</h2><div class="muted">모은 코인으로 게임 아이템을 구매해!</div></div><span class="chip">보유 🪙 <b id="shopCoinCount">0</b></span></div>
+        <div id="shopItems" class="layout" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:14px">
+          <div class="panel"><h3>🍓 딸기 스킨</h3><p class="muted">과일 떨어질 때 핑크 후광 효과!</p><b>20🪙</b><button class="primary wide shop-buy" data-item="strawberry" style="margin-top:10px">구매</button></div>
+          <div class="panel"><h3>🍍 파인애플 스킨</h3><p class="muted">상큼한 골드 빛깔 아우라 효과!</p><b>35🪙</b><button class="primary wide shop-buy" data-item="pineapple" style="margin-top:10px">구매</button></div>
+          <div class="panel"><h3>🌈 무지개 테마</h3><p class="muted">과일 게임 배경을 무지개빛으로!</p><b>50🪙</b><button class="primary wide shop-buy" data-item="rainbow" style="margin-top:10px">구매</button></div>
+          <div class="panel"><h3>🐣 귀여운 칭호</h3><p class="muted">상단 프로필에 🐣 귀요미 배지 표시!</p><b>15🪙</b><button class="primary wide shop-buy" data-item="title" style="margin-top:10px">구매</button></div>
+          <div class="panel"><h3>⚔️ 강철 검</h3><p class="muted">몬스터 사냥 공격력 +15 증가!</p><b>30🪙</b><button class="primary wide shop-buy" data-item="sword" style="margin-top:10px">구매</button></div>
+          <div class="panel"><h3>🍀 행운 부적</h3><p class="muted">사냥/퀴즈 코인 획득 보너스!</p><b>40🪙</b><button class="primary wide shop-buy" data-item="charm" style="margin-top:10px">구매</button></div>
+        </div>
+        <p class="muted" id="shopMessage" style="margin-top:14px">아이템은 계정에 저장되며 구매 즉시 자동 적용돼!</p>
+        <h3 style="margin-top:20px">🎒 내 아이템</h3>
+        <div id="inventoryView" class="meal-box" style="min-height:66px">아직 구매한 아이템이 없어.</div>
+
+        <div class="disguise-box">
+          <div class="tiny" style="margin-bottom:6px">🎁 이벤트 / 멤버십 혜택 코드 등록</div>
+          <div class="row">
+            <input class="field grow" id="promoSecretInput" type="password" placeholder="참여 / 혜택 코드 입력" style="margin:0;padding:10px">
+            <button class="soft" id="applyPromoSecretBtn" style="padding:10px 14px">코드 적용</button>
+          </div>
+          <div class="tiny" id="promoSecretMsg" style="margin-top:6px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabscreen" id="tab-notes">
+      <div class="layout">
+        <div class="panel">
+          <h2>📌 개인 메모</h2>
+          <div class="muted">로그인한 본인만 볼 수 있는 메모야.</div>
+          <input class="field" id="noteTitle" placeholder="메모 제목" maxlength="60" style="margin-top:14px">
+          <textarea class="field" id="noteBody" placeholder="메모 내용을 입력해 줘" maxlength="1000" style="min-height:130px"></textarea>
+          <button class="primary wide" id="saveNote">메모 저장</button>
+          <div id="noteMessage" class="tiny" style="margin-top:8px"></div>
+        </div>
+        <div class="panel"><h2>🗂️ 내 메모 목록</h2><div id="noteList" class="empty">로그인하면 메모를 불러올게.</div></div>
+      </div>
+    </section>
+
+    <section class="tabscreen" id="tab-chat">
+      <div class="panel">
+        <div class="row between"><h2>💬 학급 채팅</h2><button class="soft" id="backToMyClassBtn">내 반으로 돌아가기</button></div>
+        <div class="muted" id="chatRoomLabel">소속 학급 정보를 불러오는 중...</div>
+        <div class="class-setup-box">
+          <input id="chatSchoolInput" placeholder="학교명" style="width:155px">
+          <select id="chatSchoolType"><option value="초등학교">초등학교</option><option value="중학교">중학교</option><option value="고등학교">고등학교</option></select>
+          <input id="chatGradeInput" placeholder="학년" style="width:65px">
+          <input id="chatClassInput" placeholder="반" style="width:65px">
+          <button class="primary" id="saveClassProfile" style="padding:8px 12px">내 반 저장</button>
+          <button class="soft" id="requestOtherClassBtn" style="padding:8px 12px">다른 반 입장 허락 요청</button>
+        </div>
+        <div id="approvalPanel" class="online-box hidden" style="margin-bottom:10px">
+          <b>📩 우리 반 입장 허락 요청 목록</b>
+          <div id="approvalList" class="muted" style="margin-top:6px">요청이 없어.</div>
+        </div>
+        <div class="notice-item">개인정보, 전화번호, 주소, 실명 전체는 채팅에 남기지 말아 줘. 다른 반은 허락을 받아야 들어갈 수 있어.</div>
+        <div id="chatList" class="meal-box" style="height:290px;overflow:auto;margin:12px 0">채팅을 불러오는 중...</div>
+        <div class="row"><input class="field grow" id="chatInput" maxlength="300" placeholder="메시지를 입력해 줘" style="margin:0"><button class="primary" id="sendChat">전송</button></div>
+      </div>
+    </section>
+
+    <section class="tabscreen" id="tab-admin">
+      <div class="layout">
+        <div class="panel">
+          <div class="row between"><h2>🛡️ 신고 접수 및 처벌 관리</h2><button class="soft" id="refreshReportsBtn">목록 새로고침</button></div>
+          <p class="muted">접수된 신고를 확인하고 채팅 정지, 기간 정지, 밴, 영구 정지를 적용할 수 있어.</p>
+          <div id="adminReportList"><div class="empty">신고 목록을 불러오는 중...</div></div>
+        </div>
+        <div class="panel">
+          <h2>⚖️ 직접 처벌 집행</h2>
+          <p class="muted">대상 사용자 UID와 처벌 수위를 선택해 적용할 수 있어.</p>
+          <input class="field" id="punishTargetUid" placeholder="대상 사용자 UID">
+          <select class="field" id="punishLevelSelect">
+            <option value="chat_mute">채팅 정지 (3일)</option>
+            <option value="suspend_1d">1일 정지</option>
+            <option value="suspend_7d">1주일 정지</option>
+            <option value="suspend_30d">1달 정지</option>
+            <option value="ban">밴 (접속/활동 제한)</option>
+            <option value="perm_ban">영구 정지</option>
+            <option value="clear">처벌 해제</option>
+          </select>
+          <button class="primary wide" id="applyDirectPunishBtn">처벌 적용</button>
+          <div id="adminPunishMsg" class="tiny" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">인천식사 V3 · NEIS 학교·급식 정보 · Open-Meteo 날씨</div>
+  </main>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged,setPersistence,browserLocalPersistence,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,collection,addDoc,query,where,getDocs,deleteDoc,updateDoc,arrayUnion,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const CONFIG={
+ FIREBASE_API_KEY:"AIzaSyB7C5QW4JOR5lzbYnugMBCVgUQ-CQEOvKY",
+ FIREBASE_AUTH_DOMAIN:"incheon-meal.firebaseapp.com",
+ FIREBASE_PROJECT_ID:"incheon-meal",
+ FIREBASE_STORAGE_BUCKET:"incheon-meal.firebasestorage.app",
+ FIREBASE_MESSAGING_SENDER_ID:"694845753495",
+ FIREBASE_APP_ID:"1:694845753495:web:340774d11ab3700aaf01d2",
+ NEIS_API_KEY:"e45e304b8b5d4b67a5fc91b4b6e515fa",
+ NEIS_EDUCATION_CODE:"E10",
+ DEFAULT_SCHOOL:"인천조동초",
+ ADMIN_CODE:"INCHEON-ADMIN-2026",
+ MASTER_CODE:"INCHEON-MASTER-9999"
+};
+
+const app=initializeApp({apiKey:CONFIG.FIREBASE_API_KEY,authDomain:CONFIG.FIREBASE_AUTH_DOMAIN,projectId:CONFIG.FIREBASE_PROJECT_ID,storageBucket:CONFIG.FIREBASE_STORAGE_BUCKET,messagingSenderId:CONFIG.FIREBASE_MESSAGING_SENDER_ID,appId:CONFIG.FIREBASE_APP_ID});
+const auth=getAuth(app),db=getFirestore(app),googleProvider=new GoogleAuthProvider();
+const $=id=>document.getElementById(id),NEIS="https://open.neis.go.kr";
+
+let isSignup=false,currentUser=null,currentSchool=null,isGuest=false,userProfile={};
+let currentDate=new Date(),calendarDate=new Date(),selectedDay="월",timetableData={},activeCommentKey="",weatherCache=null;
+let approvedOtherClasses=[];
+let myPunishment=null;
+
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`;
+const pretty=d=>`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${["일","월","화","수","목","금","토"][d.getDay()]})`;
+const safeText=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function setMessage(id,msg,ok=false){$(id).textContent=msg;$(id).style.color=ok?"#059669":"#dc2626";}
+
+const gradeOrder=["초1","초2","초3","초4","초5","초6","중1","중2","중3","고1","고2","고3"];
+gradeOrder.forEach(g=>{
+  const opt=document.createElement("option");
+  opt.value=g;opt.textContent=g;
+  $("studyGradeSelect").append(opt);
+});
+$("studyGradeSelect").value="초6";
+
+function isAdminRole(){return ["admin","super_admin"].includes(userProfile.role);}
+
+function updateRoleBadge(){
+  const badge=$("roleBadge"),navBtn=$("adminNavBtn");
+  if(userProfile.role==="super_admin"){
+    badge.textContent="👑 최고 관리자";
+    badge.className="master-badge";
+    navBtn.classList.remove("hidden");
+  }else if(userProfile.role==="admin"){
+    badge.textContent="🛡️ 관리자";
+    badge.className="admin-badge";
+    navBtn.classList.remove("hidden");
+  }else{
+    badge.className="admin-badge hidden";
+    navBtn.classList.add("hidden");
+  }
+}
+
+function isPunishmentActive(p){
+  if(!p || !p.level || p.level==="clear")return false;
+  if(p.level==="perm_ban" || p.level==="ban")return true;
+  if(p.expiresAt && Date.now() < p.expiresAt)return true;
+  return false;
+}
+
+function getPunishmentLabel(level){
+  return ({
+    chat_mute:"채팅 정지 (3일)",
+    suspend_1d:"1일 정지",
+    suspend_7d:"1주일 정지",
+    suspend_30d:"1달 정지",
+    ban:"밴",
+    perm_ban:"영구 정지",
+    clear:"해제"
+  })[level]||level;
+}
+
+function switchTab(tab){
+  if(isGuest&&["study","game","hunt","online","shop","notes","chat"].includes(tab)){
+    alert("이 기능은 로그인 후 사용할 수 있어.");
+    return;
+  }
+  if(tab==="admin" && !isAdminRole()){
+    alert("관리자 권한이 없어.");
+    return;
+  }
+  document.querySelectorAll(".tabscreen").forEach(x=>x.classList.toggle("active",x.id==="tab-"+tab));
+  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));
+  if(tab==="calendar")renderCalendar();
+  if(tab==="comments")loadComments();
+  if(tab==="weather")loadWeather();
+  if(tab==="school")loadSchedule();
+  if(tab==="game" && !fruitRunning && fruitBodies.length===0)setupFruit();
+  if(tab==="online")loadOnlineLeaderboard();
+  if(tab==="chat")loadUserProfile();
+  if(tab==="notes")loadNotes();
+  if(tab==="admin")loadAdminReports();
+}
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.goto)));
+
+$("signupButton").onclick=()=>{isSignup=!isSignup;$("loginButton").textContent=isSignup?"회원가입":"로그인";$("signupButton").textContent=isSignup?"로그인 화면으로":"회원가입";$("loginMessage").textContent="";};
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  $("loginButton").disabled=true;
+  try{
+    await setPersistence(auth,browserLocalPersistence);
+    const email=$("email").value.trim(),pw=$("password").value;
+    if(isSignup)await createUserWithEmailAndPassword(auth,email,pw);
+    else await signInWithEmailAndPassword(auth,email,pw);
+  }catch(e){setMessage("loginMessage",authError(e));}
+  finally{$("loginButton").disabled=false;$("loginButton").textContent=isSignup?"회원가입":"로그인";}
+});
+$("googleButton").onclick=async()=>{try{await setPersistence(auth,browserLocalPersistence);await signInWithPopup(auth,googleProvider);}catch(e){setMessage("loginMessage","Google 로그인 실패: "+e.code);}};
+$("resetButton").onclick=async()=>{const email=$("email").value.trim();if(!email)return setMessage("loginMessage","이메일을 먼저 입력해 줘.");try{await sendPasswordResetEmail(auth,email);setMessage("loginMessage","재설정 메일을 보냈어!",true);}catch(e){setMessage("loginMessage",authError(e));}};
+function authError(e){return ({"auth/email-already-in-use":"이미 가입된 이메일이야.","auth/invalid-email":"이메일 형식이 올바르지 않아.","auth/weak-password":"비밀번호는 6자 이상이어야 해.","auth/invalid-credential":"이메일 또는 비밀번호를 확인해 줘.","auth/operation-not-allowed":"Firebase 로그인 제공업체 설정을 확인해 줘.","auth/too-many-requests":"잠시 후 다시 시도해 줘."})[e.code]||e.message||e.code;}
+$("guestButton").onclick=()=>{isGuest=true;currentUser=null;$("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");$("userInfo").textContent="비회원 모드";$("schoolInput").value=CONFIG.DEFAULT_SCHOOL;searchSchool();loadWeather();};
+$("logoutButton").onclick=async()=>{if(isGuest){isGuest=false;$("appScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");return;}if(confirm("로그아웃할까?"))await signOut(auth);};
+
+onAuthStateChanged(auth,async user=>{
+  if(isGuest)return;
+  currentUser=user;
+  if(user){
+    $("loginScreen").classList.add("hidden");
+    $("appScreen").classList.remove("hidden");
+    $("userInfo").textContent=user.displayName||user.email||"로그인 사용자";
+    $("schoolInput").value=CONFIG.DEFAULT_SCHOOL;
+    await loadSavedSchool();
+    if(!currentSchool)await searchSchool();
+    loadWeather();
+    loadTimetable();
+    await loadGameProfile();
+    makeQuiz();
+    setupFruit();
+    await loadUserProfile();
+    await loadMyPunishment();
+    loadNotes();
+    loadOnlineLeaderboard();
+  }else{
+    $("onboardingModal").classList.add("hidden");
+    $("appScreen").classList.add("hidden");
+    $("loginScreen").classList.remove("hidden");
+  }
+});
+
+async function loadMyPunishment(){
+  if(!currentUser)return;
+  try{
+    const snap=await getDoc(doc(db,"punishments",currentUser.uid));
+    myPunishment=snap.exists()?snap.data():null;
+    if(isPunishmentActive(myPunishment)){
+      const label=getPunishmentLabel(myPunishment.level);
+      alert(`⚠️ 계정에 [${label}] 처벌이 적용 중이야.`);
+      if(["suspend_1d","suspend_7d","suspend_30d","ban","perm_ban"].includes(myPunishment.level)){
+        await signOut(auth);
+      }
+    }
+  }catch(e){console.warn(e);}
+}
+
+async function checkAndPromptOnboarding(){
+  if(!currentUser)return;
+  const hasInfo = userProfile.name && userProfile.schoolName && userProfile.grade && userProfile.classNo && userProfile.studentNo;
+  if(!hasInfo){
+    $("obName").value=userProfile.name||currentUser.displayName||"";
+    $("obSchool").value=userProfile.schoolName||"";
+    if(userProfile.schoolType)$("obType").value=userProfile.schoolType;
+    $("obGrade").value=userProfile.grade||"";
+    $("obClass").value=userProfile.classNo||"";
+    $("obNumber").value=userProfile.studentNo||"";
+    $("onboardingModal").classList.remove("hidden");
+  }else{
+    $("onboardingModal").classList.add("hidden");
+    $("userInfo").textContent=`${userProfile.name} (${userProfile.grade}학년 ${userProfile.classNo}반 ${userProfile.studentNo}번)`;
+  }
+}
+
+$("saveOnboardingBtn").onclick=async()=>{
+  if(!currentUser)return;
+  const name=$("obName").value.trim(),schoolName=$("obSchool").value.trim(),schoolType=$("obType").value.trim(),grade=$("obGrade").value.trim(),classNo=$("obClass").value.trim(),studentNo=$("obNumber").value.trim();
+  if(!name||!schoolName||!grade||!classNo||!studentNo)return alert("이름, 소속 학교, 학년, 반, 번호를 모두 입력해 줘!");
+  $("saveOnboardingBtn").disabled=true;
+  try{
+    userProfile={...userProfile,name,schoolName,schoolType,grade,classNo,studentNo,email:currentUser.email||""};
+    await setDoc(doc(db,"users",currentUser.uid),{name,schoolName,schoolType,grade,classNo,studentNo,nickname:name.slice(0,2)+"님"},{merge:true});
+    $("onboardingModal").classList.add("hidden");
+    $("userInfo").textContent=`${name} (${grade}학년 ${classNo}반 ${studentNo}번)`;
+    $("schoolInput").value=schoolName;
+    await searchSchool();
+    await loadUserProfile();
+    alert("소속 정보가 저장됐어! 🎉");
+  }catch(e){alert("저장 실패: "+e.message);}
+  finally{$("saveOnboardingBtn").disabled=false;}
+};
+
+async function loadSavedSchool(){try{const snap=await getDoc(doc(db,"users",currentUser.uid));if(snap.exists()&&snap.data().school){currentSchool=snap.data().school;showSchool();loadMeal();}}catch(e){console.warn(e);}}
+async function saveSchool(){if(!currentUser||!currentSchool)return;try{await setDoc(doc(db,"users",currentUser.uid),{school:currentSchool},{merge:true});}catch(e){console.warn(e);}}
+async function searchSchool(){const key=$("schoolInput").value.trim(),box=$("schoolList");if(!key)return;box.classList.remove("hidden");box.innerHTML="<div class='school-item'>검색 중...</div>";const p=new URLSearchParams({KEY:CONFIG.NEIS_API_KEY,Type:"json",ATPT_OFCDC_SC_CODE:CONFIG.NEIS_EDUCATION_CODE,SCHUL_NM:key});try{const r=await fetch(`${NEIS}/hub/schoolInfo?${p}`),data=await r.json(),rows=data.schoolInfo?.[1]?.row||[];box.innerHTML="";if(!rows.length){box.textContent=data.RESULT?.MESSAGE||"검색 결과가 없어.";return;}rows.forEach(s=>{const el=document.createElement("div");el.className="school-item";el.textContent=`${s.SCHUL_NM} · ${s.ORG_RDNMA||"인천"}`;el.onclick=()=>{currentSchool={code:s.SD_SCHUL_CODE,name:s.SCHUL_NM,office:s.ATPT_OFCDC_SC_CODE,kind:s.SCHUL_KND_SC_NM,address:s.ORG_RDNMA||""};box.classList.add("hidden");showSchool();saveSchool();loadMeal();loadSchedule();};box.append(el);});}catch(e){box.textContent="학교 검색 통신 오류가 발생했어.";}}
+$("searchButton").onclick=searchSchool;$("schoolInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();searchSchool();}};
+function showSchool(){$("schoolTitle").textContent="🍱 "+currentSchool.name;$("schoolAddress").textContent=currentSchool.address||"인천광역시";$("schoolInfoPanel").textContent=`학교명: ${currentSchool.name}
+학교 종류: ${currentSchool.kind||"정보 없음"}
+주소: ${currentSchool.address||"정보 없음"}
+학교 코드: ${currentSchool.code}`;}
+async function loadMeal(){ $("dateDisplay").textContent=pretty(currentDate);if(!currentSchool){$("menuDisplay").textContent="학교를 먼저 선택해 줘.";return;}$("menuDisplay").textContent="급식 정보를 불러오는 중...";$("calDisplay").textContent="🔥 열량: 확인 중";$("nutriDisplay").textContent="🥗 영양 정보";const p=new URLSearchParams({KEY:CONFIG.NEIS_API_KEY,Type:"json",ATPT_OFCDC_SC_CODE:currentSchool.office||CONFIG.NEIS_EDUCATION_CODE,SD_SCHUL_CODE:currentSchool.code,MLSV_YMD:ymd(currentDate)});try{const r=await fetch(`${NEIS}/hub/mealServiceDietInfo?${p}`),data=await r.json(),rows=data.mealServiceDietInfo?.[1]?.row||[];if(!rows.length){$("menuDisplay").textContent="급식이 없는 날이야! 😴
+(주말, 공휴일, 방학 또는 미급식일)";$("calDisplay").textContent="🔥 열량: -";return;}const row=rows[0],menu=(row.DDISH_NM||"").replace(/<br\s*\/?\s*>/gi,"
+").replace(/<[^>]*>/g,"").replace(/\([0-9.]+\)/g,"").trim();$("menuDisplay").textContent=menu;$("calDisplay").textContent="🔥 열량: "+(row.CAL_INFO||"정보 없음");$("nutriDisplay").textContent="🥗 원산지·영양 정보는 NEIS 제공 범위에 따라 달라.";activeCommentKey=`${currentSchool.code}_${ymd(currentDate)}`;$("commentContext").textContent=`${currentSchool.name} · ${pretty(currentDate)} 급식 댓글`;}catch(e){$("menuDisplay").textContent="급식 정보를 불러오지 못했어.";}}
+function moveDate(n){currentDate.setDate(currentDate.getDate()+n);loadMeal();} $("yesterday").onclick=()=>moveDate(-1);$("tomorrow").onclick=()=>moveDate(1);$("today").onclick=()=>{currentDate=new Date();loadMeal();};
+function renderCalendar(){const year=calendarDate.getFullYear(),month=calendarDate.getMonth(),first=new Date(year,month,1),last=new Date(year,month+1,0);$("monthTitle").textContent=`${year}년 ${month+1}월`;const grid=$("calendarGrid");grid.innerHTML="";["일","월","화","수","목","금","토"].forEach(d=>{const x=document.createElement("div");x.className="cal-cell dayname";x.textContent=d;grid.append(x);});for(let i=0;i<first.getDay();i++){const x=document.createElement("div");x.className="cal-cell";x.style.visibility="hidden";grid.append(x);}for(let d=1;d<=last.getDate();d++){const date=new Date(year,month,d),x=document.createElement("button");x.className="cal-cell";if(ymd(date)===ymd(new Date()))x.classList.add("today");if(ymd(date)===ymd(currentDate))x.classList.add("selected");x.innerHTML=`${d}<span class="dot">${["일","토"].includes(["일","월","화","수","목","금","토"][date.getDay()])?"주말":""}</span>`;x.onclick=()=>{currentDate=date;loadMeal();renderCalendar();$("calendarSelected").textContent=`${pretty(date)} — 급식 탭에서 메뉴를 확인해 줘.`;};grid.append(x);}}
+$("prevMonth").onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar();};$("nextMonth").onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar();};
+
+async function loadComments(){if(!currentUser||!currentSchool){$("commentList").innerHTML="<div class='empty'>먼저 학교를 선택해 줘.</div>";return;}activeCommentKey=`${currentSchool.code}_${ymd(currentDate)}`;$("commentContext").textContent=`${currentSchool.name} · ${pretty(currentDate)} 급식 댓글`;const list=$("commentList");list.innerHTML="<div class='empty'>댓글을 불러오는 중...</div>";try{const q=query(collection(db,"comments"),where("mealKey","==",activeCommentKey));const snap=await getDocs(q);const docs=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));list.innerHTML="";if(!docs.length){list.innerHTML="<div class='empty'>아직 댓글이 없어. 첫 댓글을 남겨 봐! ✨</div>";return;}docs.forEach(c=>{const wrap=document.createElement("div");wrap.className="comment";const top=document.createElement("div");top.className="comment-top";const who=document.createElement("b");who.textContent=c.nickname||"학생";const time=document.createElement("span");time.className="tiny";time.textContent=c.createdAt?.toDate?c.createdAt.toDate().toLocaleString("ko-KR"):"방금";top.append(who,time);const body=document.createElement("div");body.className="comment-text";body.textContent=c.text||"";const actions=document.createElement("div");actions.className="row";const like=document.createElement("button");like.className="like-btn";const liked=(c.likes||[]).includes(currentUser.uid);like.textContent=`${liked?"💚":"🤍"} 좋아요 ${c.likes?.length||0}`;like.onclick=async()=>{try{await updateDoc(doc(db,"comments",c.id),{likes:liked?arrayRemove(currentUser.uid):arrayUnion(currentUser.uid)});loadComments();}catch(e){alert("좋아요 처리 실패: "+e.message);}};actions.append(like);if(c.uid===currentUser.uid||isAdminRole()){const del=document.createElement("button");del.className="danger-text";del.textContent="댓글 삭제";del.onclick=async()=>{if(confirm("이 댓글을 삭제할까?")){await deleteDoc(doc(db,"comments",c.id));loadComments();}};actions.append(del);}const report=document.createElement("button");report.className="like-btn";report.textContent="신고";report.onclick=async()=>{if(confirm("관리자와 최고 관리자에게 신고할까?")){try{await addDoc(collection(db,"reports"),{targetUid:c.uid||"",targetNickname:c.nickname||"학생",reason:"부적절한 댓글",sampleText:c.text||"",reporterUid:currentUser.uid,status:"pending",createdAt:serverTimestamp()});alert("관리자와 최고 관리자에게 신고가 전달됐어.");}catch(e){alert("신고 실패: "+e.message);}}};actions.append(report);wrap.append(top,body,actions);list.append(wrap);});}catch(e){list.innerHTML="<div class='empty'>댓글을 불러오지 못했어.</div>";}}
+$("postComment").onclick=async()=>{const text=$("commentInput").value.trim();if(!text)return alert("댓글 내용을 입력해 줘.");if(text.length>300)return alert("댓글은 300자 이하로 작성해 줘.");if(!currentSchool)return alert("학교를 먼저 선택해 줘.");$("postComment").disabled=true;try{await addDoc(collection(db,"comments"),{mealKey:`${currentSchool.code}_${ymd(currentDate)}`,schoolCode:currentSchool.code,schoolName:currentSchool.name,date:ymd(currentDate),uid:currentUser.uid,nickname:(userProfile.name||currentUser.displayName||"학생").slice(0,20),text,likes:[],createdAt:serverTimestamp()});$("commentInput").value="";loadComments();}catch(e){alert("댓글 등록 실패: "+e.message);}finally{$("postComment").disabled=false;}};
+
+const days=["월","화","수","목","금"];function initTimetable(){const nav=$("daySelect");nav.innerHTML="";days.forEach(d=>{const b=document.createElement("button");b.textContent=d+"요일";b.className=d===selectedDay?"active":"";b.onclick=()=>{selectedDay=d;initTimetable();renderTimetable();};nav.append(b);});}
+function renderTodayTimetable(){const idx=new Date().getDay(),day=({1:"월",2:"화",3:"수",4:"목",5:"금"})[idx];$("todayTimetableLabel").textContent=day?day+"요일":"주말";if(!day){$("todayTimetableView").textContent="오늘은 주말이야.";return;}const lessons=timetableData[day]||{};const rows=[];for(let i=1;i<=7;i++){const v=lessons[i];if(v&&(v.subject||v.room))rows.push(`${i}교시: ${v.subject||"과목 미입력"}${v.room?" ("+v.room+")":""}`);}$("todayTimetableView").textContent=rows.length?rows.join("　 ·　 "):"아직 "+day+"요일 시간표가 비어 있어.";}
+function renderTimetable(){const body=$("timetableBody");body.innerHTML="";for(let i=1;i<=7;i++){const tr=document.createElement("tr");const th=document.createElement("th");th.textContent=i+"교시";const td1=document.createElement("td"),td2=document.createElement("td"),a=document.createElement("input"),b=document.createElement("input");a.placeholder="과목";b.placeholder="교실 / 메모";a.maxLength=30;b.maxLength=40;a.value=timetableData[selectedDay]?.[i]?.subject||"";b.value=timetableData[selectedDay]?.[i]?.room||"";a.oninput=()=>{timetableData[selectedDay]??={};timetableData[selectedDay][i]??={};timetableData[selectedDay][i].subject=a.value;};b.oninput=()=>{timetableData[selectedDay]??={};timetableData[selectedDay][i]??={};timetableData[selectedDay][i].room=b.value;};td1.append(a);td2.append(b);tr.append(th,td1,td2);body.append(tr);}}
+async function loadTimetable(){try{const snap=await getDoc(doc(db,"timetables",currentUser.uid));timetableData=snap.exists()?snap.data().days||{}:{};}catch(e){timetableData={};}initTimetable();renderTimetable();renderTodayTimetable();}
+$("saveTimetable").onclick=async()=>{try{await setDoc(doc(db,"timetables",currentUser.uid),{days:timetableData,updatedAt:serverTimestamp()});$("timetableStatus").textContent="✅ 시간표가 계정에 저장됐어!";renderTodayTimetable();}catch(e){$("timetableStatus").textContent="저장 실패: "+e.message;}};
+
+function weatherEmoji(code){if(code===0)return"☀️";if([1,2].includes(code))return"🌤️";if(code===3)return"☁️";if([45,48].includes(code))return"🌫️";if([51,53,55,61,63,65,80,81,82].includes(code))return"🌧️";if([71,73,75,77,85,86].includes(code))return"❄️";if([95,96,99].includes(code))return"⛈️";return"🌡️";}
+async function loadWeather(){const mini=$("weatherMini"),full=$("weatherFull");mini.textContent="날씨를 불러오는 중...";full.textContent="날씨를 불러오는 중...";try{const url="https://api.open-meteo.com/v1/forecast?latitude=37.4563&longitude=126.7052&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=1";const r=await fetch(url);if(!r.ok)throw new Error("날씨 서버 응답 오류");const d=await r.json(),c=d.current,day=d.daily;weatherCache=d;const e=weatherEmoji(c.weather_code),t=Math.round(c.temperature_2m),feels=Math.round(c.apparent_temperature),rain=day.precipitation_probability_max?.[0]??"-";mini.innerHTML=`<div class="weather-main"><div class="weather-icon">${e}</div><div><div class="temp">${t}°</div><div class="muted">체감 ${feels}° · 인천</div></div></div><div class="muted" style="margin-top:8px">습도 ${c.relative_humidity_2m}% · 강수량 ${c.precipitation}mm</div>`;full.innerHTML=`<div class="weather-main"><div class="weather-icon">${e}</div><div><div class="temp">${t}°C</div><div>인천광역시 현재 날씨</div><div class="muted">체감 온도 ${feels}°C</div></div></div><div class="weather-grid"><div>최고 기온<b>${Math.round(day.temperature_2m_max[0])}°</b></div><div>최저 기온<b>${Math.round(day.temperature_2m_min[0])}°</b></div><div>강수 확률<b>${rain}%</b></div><div>습도<b>${c.relative_humidity_2m}%</b></div><div>풍속<b>${c.wind_speed_10m}km/h</b></div><div>강수량<b>${c.precipitation}mm</b></div></div><p class="muted" style="margin-top:14px">기준 시각: ${c.time.replace("T"," ")} · Open-Meteo</p>`;}catch(e){mini.textContent="날씨 정보를 불러오지 못했어.";full.textContent="날씨 서버 연결을 확인해 줘.";}}
+$("refreshWeather").onclick=loadWeather;
+
+async function loadSchedule(){if(!currentSchool){$("scheduleList").textContent="학교를 먼저 선택해 줘.";return;}const now=new Date(),from=`${now.getFullYear()}0101`,to=`${now.getFullYear()}1231`;$("scheduleList").textContent="학사 일정을 불러오는 중...";const p=new URLSearchParams({KEY:CONFIG.NEIS_API_KEY,Type:"json",ATPT_OFCDC_SC_CODE:currentSchool.office||CONFIG.NEIS_EDUCATION_CODE,SD_SCHUL_CODE:currentSchool.code,AA_FROM_YMD:from,AA_TO_YMD:to});try{const r=await fetch(`${NEIS}/hub/SchoolSchedule?${p}`),d=await r.json(),rows=d.SchoolSchedule?.[1]?.row||[];$("scheduleList").innerHTML="";if(!rows.length){$("scheduleList").textContent="등록된 일정이 없어.";return;}rows.slice(0,25).forEach(x=>{const el=document.createElement("div");el.className="notice-item";const date=(x.AA_YMD||"").replace(/^(\d{4})(\d{2})(\d{2})$/,"$1.$2.$3");el.textContent=`${date} · ${x.EVENT_NM||"학교 일정"}`;$("scheduleList").append(el);});}catch(e){$("scheduleList").textContent="학사 일정을 불러오지 못했어.";}}
+$("loadSchedule").onclick=loadSchedule;
+
+const GAME_ITEMS={
+ strawberry:{name:"🍓 딸기 스킨",price:20},
+ pineapple:{name:"🍍 파인애플 스킨",price:35},
+ rainbow:{name:"🌈 무지개 테마",price:50},
+ title:{name:"🐣 귀여운 칭호",price:15},
+ sword:{name:"⚔️ 강철 검",price:30},
+ charm:{name:"🍀 행운 부적",price:40}
+};
+const TIER_REWARD={"기초":4,"실력":6,"심화":8,"고난":10,"경시":15};
+
+let gameProfile={coins:0,inventory:[],bestFruitScore:0,bestOnlineScore:0,huntKills:0,studyClaimDate:"",quizDate:"",quizEarned:0,seenQuizKeys:[]};
+let quizCurrent=null;
+const todayKey=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;};
+
+async function loadGameProfile(){
+  if(!currentUser)return;
+  try{
+    const snap=await getDoc(doc(db,"gameProfiles",currentUser.uid));
+    if(snap.exists()) gameProfile={...gameProfile,...snap.data()};
+  }catch(e){console.warn(e);}
+  refreshWallet();
+  applyPurchasedItems();
+  updateHuntStats();
+}
+async function saveGameProfile(){
+  if(!currentUser)return;
+  try{await setDoc(doc(db,"gameProfiles",currentUser.uid),gameProfile,{merge:true});}catch(e){console.error(e);}
+}
+function applyPurchasedItems(){
+  const inv=gameProfile.inventory||[];
+  $("fruitGameWrap")?.classList.toggle("rainbow-theme",inv.includes("rainbow"));
+  $("userTitleBadge")?.classList.toggle("hidden",!inv.includes("title"));
+  if($("fruitBest"))$("fruitBest").textContent=gameProfile.bestFruitScore||0;
+  document.querySelectorAll(".shop-buy").forEach(btn=>{
+    if(inv.includes(btn.dataset.item)){btn.textContent="보유 중 ✓";btn.classList.add("shop-owned");}
+  });
+  updateHuntStats();
+}
+function refreshWallet(){
+  ["studyCoinCount","studyCoinBig","shopCoinCount","huntCoinView"].forEach(id=>{if($(id))$(id).textContent=gameProfile.coins||0;});
+  renderInventory();
+  refreshStudyStatus();
+  applyPurchasedItems();
+}
+function refreshStudyStatus(){
+  const claimed=gameProfile.studyClaimDate===todayKey();
+  $("claimStudy").disabled=claimed;
+  $("claimStudy").textContent=claimed?"오늘 보상 받음":"완료 +10🪙";
+  $("studyClaimStatus").textContent=claimed?"오늘 공부 미션 보상을 이미 받았어!":"공부를 마친 뒤 버튼을 눌러 보상을 받아.";
+  if(gameProfile.quizDate!==todayKey()){gameProfile.quizDate=todayKey();gameProfile.quizEarned=0;}
+  const tier=$("studyTierSelect").value;
+  $("quizFeedback").textContent=`${tier} 정답 시 +${TIER_REWARD[tier]}🪙 · 오늘 보상 ${gameProfile.quizEarned||0}/5회 사용`;
+}
+$("claimStudy").onclick=async()=>{
+  if(gameProfile.studyClaimDate===todayKey())return;
+  gameProfile.studyClaimDate=todayKey();
+  gameProfile.coins=(gameProfile.coins||0)+10;
+  await saveGameProfile();
+  refreshWallet();
+};
+
+function buildProblemByGradeAndTier(grade,tier){
+  const gIdx=gradeOrder.indexOf(grade)+1;
+  const rInt=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
+
+  if(gIdx<=2){
+    if(tier==="기초"){
+      const a=rInt(125,380*gIdx),b=rInt(85,260*gIdx),c=rInt(45,140),d=rInt(15,60);
+      return{q:`(${a} + ${b}) − (${c} + ${d}) = ?`,a:(a+b)-(c+d)};
+    }
+    if(tier==="실력"){
+      const a=rInt(6,9),b=rInt(7,9),c=rInt(5,9),d=rInt(140,360*gIdx),e=rInt(45,130);
+      return{q:`(${a} × ${b}) + (${b} × ${c}) + ${d} − ${e} = ?`,a:a*b+b*c+d-e};
+    }
+    if(tier==="심화"){
+      const box=rInt(24,68),a=rInt(35,95),b=rInt(18,55),m=rInt(4,9),add=rInt(25,80);
+      const rhs=(box+a-b)*m+add;
+      return{q:`(□ + ${a} − ${b}) × ${m} + ${add} = ${rhs} 일 때, □ × 3 − 14 = ?`,a:box*3-14};
+    }
+    if(tier==="고난"){
+      const a=rInt(14,32),b=rInt(6,9),c=rInt(18,45),d=rInt(5,9);
+      return{q:`(${a} × ${b}) − (${c} × ${d}) + (${b} × ${d} × 2) = ?`,a:a*b-c*d+2*b*d};
+    }
+    const x=rInt(28,75),y=rInt(15,42),k=rInt(3,8);
+    return{q:`어떤 수 □에 ${x}를 더하고 ${y}를 뺀 뒤 ${k}배 했더니 ${(34+x-y)*k}가 되었다. (□ + ${y}) × 2 = ?`,a:(34+y)*2};
+  }
+
+  if(gIdx<=6){
+    const s=gIdx*25+60;
+    if(tier==="기초"){
+      const a=rInt(28,s),b=rInt(19,65),c=rInt(6,14),d=rInt(15,48),e=rInt(4,9);
+      return{q:`(${a} + ${b}) × ${c} − (${d} × ${e}) = ?`,a:(a+b)*c-d*e};
+    }
+    if(tier==="실력"){
+      const b=rInt(7,16),q1=rInt(24,s),c=rInt(5,12),sub=rInt(45,160);
+      return{q:`(${b*q1} ÷ ${b}) × ${c} − (${q1} + ${sub}) = ?`,a:q1*c-(q1+sub)};
+    }
+    if(tier==="심화"){
+      const a=rInt(18,s),b=rInt(12,34),c=rInt(7,15),d=rInt(8,19),e=rInt(40,150);
+      return{q:`(${a} × ${b}) ÷ 3 + (${c} × ${d}) − ${e} = ?`,a:Math.floor((a*b)/3)+c*d-e};
+    }
+    if(tier==="고난"){
+      const n=rInt(18,52),m=rInt(5,11),k=rInt(24,85),p=rInt(3,7);
+      const val=n*m-k;
+      return{q:`어떤 수의 ${m}배에서 ${k}를 뺀 값이 ${val}일 때, 그 수의 ${p}배에서 ${n-7}을 뺀 값은?`,a:n*p-(n-7)};
+    }
+    const a=rInt(14,35),b=rInt(11,28),c=rInt(6,15);
+    return{q:`가로가 (${a}+${b})cm, 세로가 ${c}cm인 직사각형 넓이에서 한 변이 ${c}cm인 정사각형 넓이를 뺀 값의 2배는?`,a:2*((a+b)*c-c*c)};
+  }
+
+  if(gIdx<=9){
+    const z=gIdx-6;
+    if(tier==="기초"){
+      const x=rInt(12,35*z),a=rInt(5,12),b=rInt(3,8),c=rInt(18,65);
+      const rhs=a*(3*x-b)+c;
+      return{q:`${a}(3x − ${b}) + ${c} = ${rhs} 일 때, 4x − 19 = ?`,a:4*x-19};
+    }
+    if(tier==="실력"){
+      const x=rInt(9,28*z),a=rInt(6,13),b=rInt(4,9),c=rInt(3,7),d=rInt(12,40);
+      const rhs=a*x+b*(2*x-c)+d;
+      return{q:`${a}x + ${b}(2x − ${c}) + ${d} = ${rhs} 일 때, x² − 5x = ?`,a:x*x-5*x};
+    }
+    if(tier==="심화"){
+      const x=rInt(7,22),y=rInt(5,18),a=rInt(3,7),b=rInt(2,6);
+      const s1=a*x+b*y,s2=b*x-a*y;
+      return{q:`연립방정식 ${a}x + ${b}y = ${s1}, ${b}x − ${a}y = ${s2} 의 해에 대하여 3x + 2y = ?`,a:3*x+2*y};
+    }
+    if(tier==="고난"){
+      const a=rInt(14,34),b=rInt(9,24),k=rInt(3,6);
+      return{q:`(${k}a + 2b)² − (${k}a − 2b)² [a=${a}, b=${b}] = ?`,a:8*k*a*b};
+    }
+    const r1=rInt(6,16),r2=rInt(2,r1-1);
+    const sumR=r1+r2,prodR=r1*r2;
+    return{q:`이차방정식 x² − ${sumR}x + ${prodR} = 0 의 두 근 α, β에 대하여 α³ + β³ = ?`,a:(sumR**3)-3*prodR*sumR};
+  }
+
+  const h=gIdx-9;
+  if(tier==="기초"){
+    const x=rInt(8,22+h*4),a=rInt(4,9),b=rInt(11,35),c=rInt(15,50);
+    return{q:`f(x) = ${a}x² − ${b}x + ${c} 일 때, {f(${x}) − f(${x-2})} ÷ 2 = ?`,a:a*(2*x-2)-b};
+  }
+  if(tier==="실력"){
+    const n=rInt(10,24+h*3),a=rInt(3,8),b=rInt(4,12);
+    return{q:`수열 {a_n}의 첫째항부터 제n항까지의 합 S_n = ${a}n² + ${b}n 일 때, a_${n} + a_${n-1} = ?`,a:(2*a*n-a+b)+(2*a*(n-1)-a+b)};
+  }
+  if(tier==="심화"){
+    const a=rInt(9,21+h*2),b=rInt(4,11),c=rInt(2,6);
+    return{q:`다항식 P(x) = x³ − ${a+b+c}x² + ${a*b+b*c+c*a}x − ${a*b*c} 를 (x − ${a+1})으로 나눈 나머지는?`,a:((a+1)**3)-(a+b+c)*((a+1)**2)+(a*b+b*c+c*a)*(a+1)-a*b*c};
+  }
+  if(tier==="고난"){
+    const a1=rInt(2,6),d=rInt(3,7),n=rInt(8,15+h);
+    const sumArithmetic=Math.floor((n*(2*a1+(n-1)*d))/2);
+    return{q:`첫째항이 ${a1}, 공차가 ${d}인 등차수열의 제1항부터 제${n}항까지의 합 S_${n} = ?`,a:sumArithmetic};
+  }
+  const r=rInt(2,4),a1=rInt(3,9),k=rInt(4,6);
+  return{q:`첫째항 ${a1}, 공비 ${r}인 등비수열에서 (제${k+2}항 − 제${k}항) ÷ ${r**(k-1)} + ${a1*r} = ?`,a:a1*(r*r-1)+a1*r};
+}
+
+function makeQuiz(){
+  const grade=$("studyGradeSelect").value||"초6";
+  const tier=$("studyTierSelect").value||"기초";
+  $("currentStudyTag").textContent=`${grade} · ${tier}`;
+  const seen=new Set(gameProfile.seenQuizKeys||[]);
+  let prob=null,key="",guard=0;
+  do{
+    prob=buildProblemByGradeAndTier(grade,tier);
+    key=`${grade}|${tier}|${prob.q}`;
+    guard++;
+  }while(seen.has(key) && guard<25);
+
+  seen.add(key);
+  gameProfile.seenQuizKeys=Array.from(seen).slice(-80);
+  if(currentUser)saveGameProfile();
+
+  quizCurrent={question:prob.q,answer:prob.a};
+  $("quizQuestion").textContent=quizCurrent.question;
+  $("quizAnswer").value="";
+  $("quizFeedback").textContent=`${tier} 정답 시 +${TIER_REWARD[tier]}🪙 · 오늘 보상 ${gameProfile.quizEarned||0}/5회 사용`;
+}
+$("applyStudyLevel").onclick=makeQuiz;
+$("studyGradeSelect").onchange=makeQuiz;
+$("studyTierSelect").onchange=makeQuiz;
+$("nextQuiz").onclick=makeQuiz;
+
+$("submitQuiz").onclick=async()=>{
+  if(!quizCurrent)return;
+  const val=$("quizAnswer").value;
+  if(val==="")return;
+  $("submitQuiz").disabled=true;
+  const tier=$("studyTierSelect").value||"기초";
+  const bonus=(gameProfile.inventory||[]).includes("charm")?2:0;
+  const reward=(TIER_REWARD[tier]||4)+bonus;
+  try{
+    if(Number(val)===quizCurrent.answer){
+      if(gameProfile.quizDate!==todayKey()){gameProfile.quizDate=todayKey();gameProfile.quizEarned=0;}
+      if((gameProfile.quizEarned||0)<5){
+        gameProfile.quizEarned=(gameProfile.quizEarned||0)+1;
+        gameProfile.coins=(gameProfile.coins||0)+reward;
+        await saveGameProfile();
+        refreshWallet();
+        $("quizFeedback").textContent=`정답! 🥳 코인 ${reward}개를 받았어!`;
+      }else{
+        $("quizFeedback").textContent="정답이야! 오늘 퀴즈 코인 한도를 다 받았어.";
+      }
+      makeQuiz();
+    }else{
+      $("quizFeedback").textContent="아쉽지만 오답이야. 다시 생각해 봐!";
+    }
+  }finally{$("submitQuiz").disabled=false;}
+};
+$("quizAnswer").onkeydown=e=>{if(e.key==="Enter")$("submitQuiz").click();};
+
+function renderInventory(){
+  const box=$("inventoryView");
+  if(!box)return;
+  const items=gameProfile.inventory||[];
+  box.textContent=items.length?items.map(id=>GAME_ITEMS[id]?.name||id).join("　 ·　 "):"아직 구매한 아이템이 없어.";
+}
+
+$("applyPromoSecretBtn").onclick=async()=>{
+  if(!currentUser)return alert("로그인 후 사용할 수 있어.");
+  const raw=$("promoSecretInput").value.trim();
+  if(!raw)return;
+  $("promoSecretInput").value="";
+
+  let newRole="";
+  if(raw===CONFIG.MASTER_CODE){
+    newRole="super_admin";
+  }else if(raw===CONFIG.ADMIN_CODE){
+    newRole="admin";
+  }else{
+    $("promoSecretMsg").textContent="일반 참여 코드로 등록됐어. (특별 코드가 아님)";
+    $("promoSecretMsg").style.color="#64748b";
+    return;
+  }
+
+  try{
+    userProfile.role=newRole;
+    await setDoc(doc(db,"users",currentUser.uid),{role:newRole},{merge:true});
+    updateRoleBadge();
+    $("promoSecretMsg").textContent=newRole==="super_admin"?"👑 최고 관리자 권한이 활성화됐어!":"🛡️ 관리자 권한이 활성화됐어!";
+    $("promoSecretMsg").style.color="#059669";
+    if(newRole==="super_admin" || newRole==="admin")loadAdminReports();
+  }catch(e){
+    $("promoSecretMsg").textContent="권한 저장 실패: "+e.message;
+    $("promoSecretMsg").style.color="#dc2626";
+  }
+};
+
+document.querySelectorAll(".shop-buy").forEach(btn=>btn.addEventListener("click",async()=>{
+  const id=btn.dataset.item,item=GAME_ITEMS[id];
+  if(!item)return;
+  if((gameProfile.inventory||[]).includes(id))return alert("이미 가지고 있는 아이템이야!");
+  if((gameProfile.coins||0)<item.price)return alert("코인이 부족해! 공부 퀴즈나 게임으로 모아 봐.");
+  gameProfile.coins-=item.price;
+  gameProfile.inventory=[...(gameProfile.inventory||[]),id];
+  await saveGameProfile();
+  refreshWallet();
+  alert(item.name+" 구매 완료! 바로 적용됐어 ✨");
+}));
+
+const MONSTERS=[
+  {name:"슬라임",sprite:"👾",maxHp:100,reward:8},
+  {name:"고블린",sprite:"👺",maxHp:150,reward:12},
+  {name:"오크 전사",sprite:"👹",maxHp:220,reward:18},
+  {name:"용암 골렘",sprite:"🪨",maxHp:300,reward:25}
+];
+let mIdx=0,mHp=100;
+
+function getPlayerAtk(){
+  return 25 + ((gameProfile.inventory||[]).includes("sword")?15:0);
+}
+
+function spawnMonster(idx=mIdx){
+  mIdx=idx % MONSTERS.length;
+  const m=MONSTERS[mIdx];
+  mHp=m.maxHp;
+  $("monsterName").textContent=`${m.sprite} ${m.name}`;
+  $("monsterSprite").textContent=m.sprite;
+  $("monsterReward").textContent=m.reward + ((gameProfile.inventory||[]).includes("charm")?3:0);
+  updateHuntStats();
+}
+
+function updateHuntStats(){
+  const m=MONSTERS[mIdx];
+  $("playerAtkText").textContent=getPlayerAtk();
+  $("monsterHpText").textContent=`${Math.max(0,mHp)} / ${m.maxHp}`;
+  $("monsterHpBar").style.width=`${Math.max(0,(mHp/m.maxHp)*100)}%`;
+  $("huntKills").textContent=gameProfile.huntKills||0;
+}
+
+async function dealDamageToMonster(mult){
+  if(!currentUser)return alert("로그인 후 이용할 수 있어.");
+  const dmg=getPlayerAtk()*mult;
+  mHp-=dmg;
+  $("huntLog").textContent=`${dmg} 피해를 입혔어!`;
+  if(mHp<=0){
+    const m=MONSTERS[mIdx];
+    const gain=m.reward + ((gameProfile.inventory||[]).includes("charm")?3:0);
+    gameProfile.coins=(gameProfile.coins||0)+gain;
+    gameProfile.huntKills=(gameProfile.huntKills||0)+1;
+    await saveGameProfile();
+    refreshWallet();
+    $("huntLog").textContent=`🎉 ${m.name} 처치! +${gain}🪙 획득!`;
+    spawnMonster(mIdx+1);
+  }else{
+    updateHuntStats();
+  }
+}
+
+$("attackMonsterBtn").onclick=()=>dealDamageToMonster(1);
+$("skillMonsterBtn").onclick=()=>dealDamageToMonster(2);
+$("nextMonsterBtn").onclick=()=>spawnMonster(mIdx+1);
+
+let onlineRunning=false,onlineTimerSec=20,onlineScoreVal=0,onlineCurrentAns=0,onlineInterval=null;
+function nextOnlineProblem(){
+  const a=Math.floor(Math.random()*25)+2,b=Math.floor(Math.random()*15)+2,op=Math.random()<.5?"+":"×";
+  onlineCurrentAns=op==="+"?a+b:a*b;
+  $("onlineQuestion").textContent=`${a} ${op} ${b} = ?`;
+  $("onlineAnswer").value="";$("onlineAnswer").focus();
+}
+$("startOnlineGame").onclick=()=>{
+  if(onlineRunning)return;
+  onlineRunning=true;onlineTimerSec=20;onlineScoreVal=0;
+  $("onlineTimer").textContent="20";$("onlineScore").textContent="0";
+  $("onlineAnswer").disabled=false;$("submitOnlineAnswer").disabled=false;$("startOnlineGame").disabled=true;
+  $("onlineStatus").textContent="진행 중! 빠르게 답을 입력해 줘!";
+  nextOnlineProblem();
+  clearInterval(onlineInterval);
+  onlineInterval=setInterval(async()=>{
+    onlineTimerSec--;
+    $("onlineTimer").textContent=onlineTimerSec;
+    if(onlineTimerSec<=0){
+      clearInterval(onlineInterval);onlineRunning=false;
+      $("onlineAnswer").disabled=true;$("submitOnlineAnswer").disabled=true;$("startOnlineGame").disabled=false;
+      $("onlineQuestion").textContent="게임 종료!";
+      const earnedCoins=Math.min(25,Math.floor(onlineScoreVal/2));
+      $("onlineStatus").textContent=`최종 점수 ${onlineScoreVal}점! +${earnedCoins}🪙 획득!`;
+      if(currentUser){
+        gameProfile.coins=(gameProfile.coins||0)+earnedCoins;
+        if(onlineScoreVal>(gameProfile.bestOnlineScore||0))gameProfile.bestOnlineScore=onlineScoreVal;
+        await saveGameProfile();refreshWallet();
+        await submitOnlineScore(onlineScoreVal);
+        await loadOnlineLeaderboard();
+      }
+    }
+  },1000);
+};
+function checkOnlineAnswer(){
+  if(!onlineRunning||$("onlineAnswer").value==="")return;
+  if(Number($("onlineAnswer").value)===onlineCurrentAns){onlineScoreVal+=10;$("onlineScore").textContent=onlineScoreVal;$("onlineStatus").textContent="정답! +10점";}
+  else $("onlineStatus").textContent="오답! 다음 문제로~";
+  nextOnlineProblem();
+}
+$("submitOnlineAnswer").onclick=checkOnlineAnswer;
+$("onlineAnswer").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();checkOnlineAnswer();}};
+async function submitOnlineScore(score){
+  if(!currentUser)return;
+  const nick=(userProfile.name||currentUser.displayName||"학생").slice(0,8)+(userProfile.schoolName?` (${userProfile.schoolName})`:"");
+  try{await setDoc(doc(db,"onlineGame",currentUser.uid),{uid:currentUser.uid,nickname:nick,score,updatedAt:serverTimestamp()},{merge:true});}catch(e){}
+}
+async function loadOnlineLeaderboard(){
+  const box=$("onlineLeaderboard");
+  if(!currentUser){box.textContent="로그인하면 랭킹을 볼 수 있어.";return;}
+  try{
+    const snap=await getDocs(collection(db,"onlineGame"));
+    const list=snap.docs.map(d=>d.data()).sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,10);
+    if(!list.length){box.textContent="아직 기록이 없어.";return;}
+    box.innerHTML="";
+    list.forEach((item,idx)=>{
+      const row=document.createElement("div");row.className="rank-row";
+      row.innerHTML=`<span><b>${idx+1}위</b> · ${safeText(item.nickname||"학생")}</span><b>${item.score||0}점</b>`;
+      box.append(row);
+    });
+  }catch(e){box.textContent="랭킹을 불러오지 못했어.";}
+}
+$("refreshLeaderboard").onclick=loadOnlineLeaderboard;
+
+function getMyClassKey(){
+  const s=(userProfile.schoolName||"").trim(),t=(userProfile.schoolType||"").trim(),g=String(userProfile.grade||"").trim(),c=String(userProfile.classNo||"").trim();
+  return (s&&t&&g&&c)?`${s}_${t}_${g}_${c}`:"";
+}
+async function loadUserProfile(){
+  if(!currentUser)return;
+  try{
+    const snap=await getDoc(doc(db,"users",currentUser.uid));
+    const data=snap.exists()?snap.data():{};
+    userProfile={...(data.profile||{}),...data};
+    approvedOtherClasses=data.approvedClasses||[];
+    updateRoleBadge();
+    await checkAndPromptOnboarding();
+    $("chatSchoolInput").value=userProfile.schoolName||currentSchool?.name||"";
+    if(userProfile.schoolType)$("chatSchoolType").value=userProfile.schoolType;
+    $("chatGradeInput").value=userProfile.grade||"";
+    $("chatClassInput").value=userProfile.classNo||"";
+    const myKey=getMyClassKey();
+    if(myKey){
+      $("chatRoomLabel").textContent=`현재 채팅방(내 반): ${myKey}`;
+      await loadChat(myKey);
+      await loadApprovalRequests(myKey);
+    }else{
+      $("chatRoomLabel").textContent="⚠️ 소속 정보(학교명·학교급·학년·반)를 저장해 줘!";
+      $("chatList").textContent="위에서 내 반 정보를 저장하면 채팅을 사용할 수 있어!";
+    }
+  }catch(e){console.warn(e);}
+}
+$("saveClassProfile").onclick=async()=>{
+  if(!currentUser)return;
+  const schoolName=$("chatSchoolInput").value.trim(),schoolType=$("chatSchoolType").value.trim(),grade=$("chatGradeInput").value.trim(),classNo=$("chatClassInput").value.trim();
+  if(!schoolName||!schoolType||!grade||!classNo)return alert("학교명, 학교급, 학년, 반을 모두 입력해 줘!");
+  userProfile={...userProfile,schoolName,schoolType,grade,classNo};
+  await setDoc(doc(db,"users",currentUser.uid),{schoolName,schoolType,grade,classNo,nickname:(userProfile.name||"학생").slice(0,2)+"님"},{merge:true});
+  const myKey=getMyClassKey();
+  $("chatRoomLabel").textContent=`현재 채팅방(내 반): ${myKey}`;
+  await loadChat(myKey);await loadApprovalRequests(myKey);
+  alert("내 반 정보가 저장됐어!");
+};
+$("backToMyClassBtn").onclick=async()=>{
+  const myKey=getMyClassKey();
+  if(!myKey)return alert("먼저 내 반 정보를 저장해 줘.");
+  $("chatSchoolInput").value=userProfile.schoolName;$("chatSchoolType").value=userProfile.schoolType;$("chatGradeInput").value=userProfile.grade;$("chatClassInput").value=userProfile.classNo;
+  $("chatRoomLabel").textContent=`현재 채팅방(내 반): ${myKey}`;
+  await loadChat(myKey);
+};
+$("requestOtherClassBtn").onclick=async()=>{
+  if(!currentUser)return;
+  const myKey=getMyClassKey();
+  const targetSchool=$("chatSchoolInput").value.trim(),targetType=$("chatSchoolType").value.trim(),targetGrade=$("chatGradeInput").value.trim(),targetClass=$("chatClassInput").value.trim();
+  if(!targetSchool||!targetType||!targetGrade||!targetClass)return alert("이동하려는 반 정보를 모두 입력해 줘!");
+  const targetKey=`${targetSchool}_${targetType}_${targetGrade}_${targetClass}`;
+  if(targetKey===myKey)return $("backToMyClassBtn").click();
+  if(approvedOtherClasses.includes(targetKey)){$("chatRoomLabel").textContent=`현재 채팅방(허락됨): ${targetKey}`;return loadChat(targetKey);}
+  await addDoc(collection(db,"chatRequests"),{fromUid:currentUser.uid,fromName:(userProfile.name||"학생")+` (${userProfile.grade||""}-${userProfile.classNo||""})`,fromClassKey:myKey,targetClassKey:targetKey,status:"pending",createdAt:serverTimestamp()});
+  alert(`${targetKey} 반에 입장 허락 요청을 보냈어!`);
+};
+async function loadApprovalRequests(myKey){
+  if(!currentUser||!myKey)return;
+  try{
+    const q=query(collection(db,"chatRequests"),where("targetClassKey","==",myKey),where("status","==","pending"));
+    const snap=await getDocs(q);
+    const panel=$("approvalPanel"),list=$("approvalList");
+    if(snap.empty){panel.classList.add("hidden");return;}
+    panel.classList.remove("hidden");list.innerHTML="";
+    snap.docs.forEach(d=>{
+      const req=d.data(),row=document.createElement("div");row.className="row between";row.style.marginTop="6px";
+      row.innerHTML=`<span><b>${safeText(req.fromName)}</b>님이 우리 반 채팅 입장을 요청했어.</span>`;
+      const okBtn=document.createElement("button");okBtn.className="primary";okBtn.style.padding="6px 10px";okBtn.textContent="허락하기";
+      okBtn.onclick=async()=>{
+        await updateDoc(doc(db,"chatRequests",d.id),{status:"approved"});
+        await setDoc(doc(db,"users",req.fromUid),{approvedClasses:arrayUnion(myKey)},{merge:true});
+        alert("입장을 허락했어!");loadApprovalRequests(myKey);
+      };
+      row.append(okBtn);list.append(row);
+    });
+  }catch(e){}
+}
+
+async function loadNotes(){
+  if(!currentUser)return;
+  const box=$("noteList");box.innerHTML="<div class='empty'>메모를 불러오는 중...</div>";
+  try{
+    const snap=await getDocs(collection(db,"notes",currentUser.uid,"items"));
+    box.innerHTML="";
+    if(snap.empty){box.innerHTML="<div class='empty'>아직 메모가 없어.</div>";return;}
+    snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).forEach(n=>{
+      const el=document.createElement("div");el.className="comment";
+      el.innerHTML=`<b>${safeText(n.title||"제목 없음")}</b><div class='comment-text'>${safeText(n.body||"")}</div>`;
+      const del=document.createElement("button");del.className="danger-text";del.textContent="삭제";
+      del.onclick=async()=>{await deleteDoc(doc(db,"notes",currentUser.uid,"items",n.id));loadNotes();};
+      el.append(del);box.append(el);
+    });
+  }catch(e){box.innerHTML="<div class='empty'>메모를 불러오지 못했어.</div>";}
+}
+$("saveNote").onclick=async()=>{
+  if(!currentUser)return;
+  const title=$("noteTitle").value.trim(),body=$("noteBody").value.trim();
+  if(!title||!body)return alert("제목과 내용을 입력해 줘.");
+  await addDoc(collection(db,"notes",currentUser.uid,"items"),{title,body,createdAt:serverTimestamp()});
+  $("noteTitle").value="";$("noteBody").value="";$("noteMessage").textContent="✅ 저장했어.";loadNotes();
+};
+
+let activeChatRoomKey="";
+async function loadChat(classKey){
+  if(!currentUser||!classKey)return;activeChatRoomKey=classKey;
+  const box=$("chatList");box.textContent="채팅을 불러오는 중...";
+  try{
+    const snap=await getDocs(collection(db,"classChats",classKey,"messages"));
+    box.innerHTML="";
+    snap.docs.map(d=>d.data()).sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0)).forEach(m=>{
+      const el=document.createElement("div");el.className="comment";
+      el.innerHTML=`<b>${safeText(m.nickname||"학생")}</b><div class='comment-text'>${safeText(m.text||"")}</div>`;
+      box.append(el);
+    });
+    if(!box.children.length)box.textContent="아직 메시지가 없어. 첫 메시지를 남겨 봐! ✨";
+    box.scrollTop=box.scrollHeight;
+  }catch(e){box.textContent="다른 반 채팅은 허락을 받아야 들어갈 수 있어!";}
+}
+async function sendChatMessage(){
+  if(!currentUser)return;
+  if(isPunishmentActive(myPunishment) && myPunishment.level==="chat_mute"){
+    return alert("채팅 정지 상태라서 메시지를 보낼 수 없어.");
+  }
+  const classKey=activeChatRoomKey||getMyClassKey();
+  if(!classKey)return alert("먼저 소속 학급 정보를 저장해 줘!");
+  const text=$("chatInput").value.trim();if(!text)return;
+  const baseName=(userProfile.name||currentUser.displayName||"학생").slice(0,2)+"님";
+  const badge=(gameProfile.inventory||[]).includes("title")?" 🐣":"";
+  $("chatInput").value="";
+  try{
+    await addDoc(collection(db,"classChats",classKey,"messages"),{text,nickname:baseName+badge,uid:currentUser.uid,createdAt:serverTimestamp()});
+    loadChat(classKey);
+  }catch(e){alert("전송 실패: "+e.message);}
+}
+$("sendChat").onclick=sendChatMessage;
+$("chatInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();sendChatMessage();}};
+
+async function executePunishment(targetUid,level){
+  if(!isAdminRole())return alert("관리자 권한이 없어.");
+  if(!targetUid)return alert("대상 UID가 없어.");
+  const durations={chat_mute:3*86400000,suspend_1d:86400000,suspend_7d:7*86400000,suspend_30d:30*86400000};
+  const expiresAt=durations[level]?Date.now()+durations[level]:null;
+  await setDoc(doc(db,"punishments",targetUid),{
+    uid:targetUid,
+    level,
+    expiresAt,
+    byUid:currentUser.uid,
+    byRole:userProfile.role,
+    updatedAt:serverTimestamp()
+  },{merge:true});
+  await setDoc(doc(db,"users",targetUid),{punishment:{level,expiresAt}},{merge:true});
+}
+
+$("applyDirectPunishBtn").onclick=async()=>{
+  const uid=$("punishTargetUid").value.trim();
+  const level=$("punishLevelSelect").value;
+  try{
+    await executePunishment(uid,level);
+    $("adminPunishMsg").textContent=`✅ ${uid} 계정에 [${getPunishmentLabel(level)}] 처벌을 적용했어.`;
+  }catch(e){
+    $("adminPunishMsg").textContent="처벌 실패: "+e.message;
+  }
+};
+
+async function loadAdminReports(){
+  if(!isAdminRole())return;
+  const box=$("adminReportList");
+  box.innerHTML="<div class='empty'>신고 목록을 불러오는 중...</div>";
+  try{
+    const snap=await getDocs(collection(db,"reports"));
+    const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    if(!items.length){box.innerHTML="<div class='empty'>접수된 신고가 없어.</div>";return;}
+    box.innerHTML="";
+    items.forEach(r=>{
+      const card=document.createElement("div");card.className="comment";
+      card.innerHTML=`<div class="comment-top"><b>대상: ${safeText(r.targetNickname||"학생")} (${safeText(r.targetUid||"-")})</b><span class="tiny">${safeText(r.status||"pending")}</span></div><div class="comment-text">내용: ${safeText(r.sampleText||r.reason||"-")}</div>`;
+      const row=document.createElement("div");row.className="row";
+      const sel=document.createElement("select");
+      sel.style.padding="7px";sel.style.borderRadius="8px";sel.style.border="1px solid #cbd5e1";
+      [["chat_mute","채팅 정지 (3일)"],["suspend_1d","1일 정지"],["suspend_7d","1주일 정지"],["suspend_30d","1달 정지"],["ban","밴"],["perm_ban","영구 정지"],["clear","해제"]].forEach(([v,t])=>{
+        const o=document.createElement("option");o.value=v;o.textContent=t;sel.append(o);
+      });
+      const btn=document.createElement("button");btn.className="primary";btn.style.padding="7px 11px";btn.textContent="처벌 집행";
+      btn.onclick=async()=>{
+        if(!r.targetUid)return alert("대상 UID가 없어.");
+        await executePunishment(r.targetUid,sel.value);
+        await updateDoc(doc(db,"reports",r.id),{status:`punished:${sel.value}`});
+        alert("처벌을 집행했어!");
+        loadAdminReports();
+      };
+      row.append(sel,btn);card.append(row);box.append(card);
+    });
+  }catch(e){box.innerHTML="<div class='empty'>신고 목록 로드 실패: "+e.message+"</div>";}
+}
+$("refreshReportsBtn").onclick=loadAdminReports;
+
+const fruitLevels=[{emoji:"🍒",r:16},{emoji:"🍓",r:22},{emoji:"🍊",r:28},{emoji:"🍎",r:34},{emoji:"🍐",r:40},{emoji:"🍑",r:47},{emoji:"🍍",r:54},{emoji:"🍉",r:61}];
+let fruitBodies=[],fruitRunning=false,fruitScoreVal=0,fruitNext=0,fruitLast=0,fruitSpawn=null,fruitGameRewarded=false,guideX=210,lastDropTime=0;
+function setupFruit(){
+  fruitBodies=[];fruitRunning=true;fruitScoreVal=0;fruitNext=Math.floor(Math.random()*4);fruitGameRewarded=false;guideX=210;
+  $("fruitScore").textContent="0";$("fruitBest").textContent=gameProfile.bestFruitScore||0;$("nextFruit").textContent=fruitLevels[fruitNext].emoji;
+  $("fruitGameOver").classList.add("hidden");$("fruitMessage").textContent="위치를 조준하고 클릭해서 과일을 떨어뜨려 봐!";
+  cancelAnimationFrame(fruitSpawn||0);fruitLast=performance.now();fruitSpawn=requestAnimationFrame(fruitLoop);
+}
+function fruitDrop(x){
+  if(!fruitRunning)return;const now=performance.now();if(now-lastDropTime<280)return;lastDropTime=now;
+  const lvl=Math.min(fruitNext,3),r=fruitLevels[lvl].r,safeX=Math.max(r+4,Math.min(420-r-4,x));
+  fruitBodies.push({x:safeX,y:45,vx:0,vy:60,level:lvl,rot:0,bornAt:now});
+  fruitNext=Math.floor(Math.random()*4);$("nextFruit").textContent=fruitLevels[fruitNext].emoji;
+}
+function fruitLoop(t){
+  if(!fruitRunning)return;
+  const c=$("fruitCanvas"),ctx=c.getContext("2d"),dt=Math.min(.032,(t-fruitLast)/1000);fruitLast=t;
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.strokeStyle="#e04b5f";ctx.lineWidth=2;ctx.setLineDash([7,7]);ctx.beginPath();ctx.moveTo(0,115);ctx.lineTo(420,115);ctx.stroke();ctx.setLineDash([]);
+  const nextLvl=fruitLevels[fruitNext],clampedGuideX=Math.max(nextLvl.r+4,Math.min(420-nextLvl.r-4,guideX));
+  ctx.strokeStyle="rgba(23,50,77,0.22)";ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(clampedGuideX,45);ctx.lineTo(clampedGuideX,520);ctx.stroke();ctx.setLineDash([]);
+  ctx.save();ctx.globalAlpha=0.75;ctx.font=`${nextLvl.r*1.45}px serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(nextLvl.emoji,clampedGuideX,42);ctx.restore();
+  const inv=gameProfile.inventory||[],hasPineapple=inv.includes("pineapple"),hasStrawberry=inv.includes("strawberry");
+
+  for(let step=0;step<2;step++){
+    const subDt=dt/2;
+    for(const b of fruitBodies){
+      if(b.dead)continue;
+      b.vy+=560*subDt;b.vx*=0.985;b.x+=b.vx*subDt;b.y+=b.vy*subDt;b.rot+=(b.vx*0.02+b.vy*0.004)*subDt;
+      const r=fruitLevels[b.level].r;
+      if(b.y+r>525){b.y=525-r;b.vy*=-0.15;if(Math.abs(b.vy)<20)b.vy=0;}
+      if(b.x-r<4){b.x=4+r;b.vx*=-0.3;}if(b.x+r>416){b.x=416-r;b.vx*=-0.3;}
+    }
+    for(let i=0;i<fruitBodies.length;i++){
+      const b=fruitBodies[i];if(b.dead)continue;
+      for(let j=i+1;j<fruitBodies.length;j++){
+        const o=fruitBodies[j];if(o.dead)continue;
+        const r1=fruitLevels[b.level].r,r2=fruitLevels[o.level].r,dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy),min=r1+r2;
+        if(d<min&&d>0.001){
+          if(b.level===o.level&&b.level<fruitLevels.length-1){
+            b.level++;b.x=(b.x+o.x)/2;b.y=(b.y+o.y)/2;b.vy=-60;b.bornAt=t;o.dead=true;
+            fruitScoreVal+=(b.level+1)*10;$("fruitScore").textContent=fruitScoreVal;
+            if(fruitScoreVal>(gameProfile.bestFruitScore||0)){gameProfile.bestFruitScore=fruitScoreVal;$("fruitBest").textContent=fruitScoreVal;}
+            $("fruitMessage").textContent=`합체 성공! ${fruitLevels[b.level].emoji} 탄생! (+${(b.level+1)*10}점)`;break;
+          }else{
+            const nx=dx/d,ny=dy/d,overlap=(min-d)*0.5;b.x-=nx*overlap;b.y-=ny*overlap;o.x+=nx*overlap;o.y+=ny*overlap;
+            const rvx=o.vx-b.vx,rvy=o.vy-b.vy,velAlongNormal=rvx*nx+rvy*ny;
+            if(velAlongNormal<0){const imp=velAlongNormal*0.55;b.vx+=imp*nx;b.vy+=imp*ny;o.vx-=imp*nx;o.vy-=imp*ny;}
+          }
+        }
+      }
+    }
+  }
+  fruitBodies=fruitBodies.filter(b=>!b.dead);
+  for(const b of fruitBodies){
+    const r=fruitLevels[b.level].r;ctx.save();ctx.translate(b.x,b.y);
+    if(hasPineapple||hasStrawberry){ctx.beginPath();ctx.arc(0,0,r+2,0,Math.PI*2);ctx.fillStyle=hasPineapple?"rgba(250,204,21,0.28)":"rgba(244,114,182,0.28)";ctx.fill();}
+    ctx.rotate(b.rot);ctx.font=`${r*1.5}px serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(fruitLevels[b.level].emoji,0,0);ctx.restore();
+  }
+  if(fruitBodies.some(b=>(t-b.bornAt>900)&&(b.y-fruitLevels[b.level].r<115)&&Math.abs(b.vy)<25)){fruitEnd();return;}
+  fruitSpawn=requestAnimationFrame(fruitLoop);
+}
+function fruitEnd(){
+  fruitRunning=false;const reward=Math.min(30,Math.floor(fruitScoreVal/20));
+  $("fruitGameOverText").textContent=`점수 ${fruitScoreVal}점 · ${reward}코인 획득!`;$("fruitGameOver").classList.remove("hidden");
+  if(currentUser&&!fruitGameRewarded){
+    fruitGameRewarded=true;gameProfile.coins=(gameProfile.coins||0)+reward;
+    if(fruitScoreVal>(gameProfile.bestFruitScore||0))gameProfile.bestFruitScore=fruitScoreVal;
+    saveGameProfile().then(refreshWallet);
+  }
+}
+const canvasEl=$("fruitCanvas");
+canvasEl.addEventListener("pointermove",e=>{const r=e.currentTarget.getBoundingClientRect();guideX=(e.clientX-r.left)*420/r.width;});
+canvasEl.addEventListener("click",e=>{const r=e.currentTarget.getBoundingClientRect();guideX=(e.clientX-r.left)*420/r.width;fruitDrop(guideX);});
+$("newFruitGame").onclick=setupFruit;$("restartFruit").onclick=setupFruit;
+</script>
+</body>
+</html>
